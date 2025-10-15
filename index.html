@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VidaPlus - Sistema de Gestão Hospitalar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏥 VidaPlus</h1>
+            <p>Sistema de Gestão Hospitalar e Serviços de Saúde</p>
+        </div>
+
+        <div class="login-section" id="loginSection">
+            <div class="user-type-selector">
+                <button class="user-type-btn active" data-type="paciente">👤 Paciente</button>
+                <button class="user-type-btn" data-type="profissional">⚕️ Profissional de Saúde</button>
+                <button class="user-type-btn" data-type="admin">🔧 Administrador</button>
+            </div>
+
+            <form class="login-form" id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email ou CPF</label>
+                    <input type="text" id="email" placeholder="Digite seu email ou CPF" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Senha</label>
+                    <input type="password" id="password" placeholder="Digite sua senha" required>
+                </div>
+                <button type="submit" class="btn-primary">Entrar no Sistema</button>
+                <p class="login-link">Ainda não tem conta? <a href="cadastro.html">Cadastre-se</a></p>
+            </form>
+        </div>
+
+        <!-- Dashboard Paciente -->
+        <div class="dashboard" id="dashboardPaciente">
+            <div class="dashboard-header">
+                <h2>Portal do Paciente</h2>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card" onclick="openModal('agendarConsulta')">
+                    <div class="card-icon">📅</div>
+                    <h3>Agendar Consulta</h3>
+                    <p>Agende ou cancele consultas e exames de forma rápida e prática.</p>
+                </div>
+
+                <div class="card" onclick="openModal('historicoClinico')">
+                    <div class="card-icon">📋</div>
+                    <h3>Histórico Clínico</h3>
+                    <p>Visualize seu prontuário, exames anteriores e prescrições médicas.</p>
+                </div>
+
+                <div class="card" onclick="openModal('teleconsulta')">
+                    <div class="card-icon">💻</div>
+                    <h3>Teleconsulta</h3>
+                    <p>Realize consultas online com segurança e comodidade.</p>
+                </div>
+
+                <div class="card" onclick="openModal('meusDados')">
+                    <div class="card-icon">👤</div>
+                    <h3>Meus Dados</h3>
+                    <p>Atualize suas informações pessoais e de contato.</p>
+                </div>
+
+                <div class="card" onclick="openModal('notificacoes')">
+                    <div class="card-icon">🔔</div>
+                    <h3>Notificações</h3>
+                    <p>Veja lembretes de consultas e resultados de exames.</p>
+                </div>
+
+                <div class="card" onclick="openModal('receitas')">
+                    <div class="card-icon">💊</div>
+                    <h3>Receitas Digitais</h3>
+                    <p>Acesse suas receitas médicas digitais e histórico de medicamentos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Profissional -->
+        <div class="dashboard" id="dashboardProfissional">
+            <div class="dashboard-header">
+                <h2>Portal do Profissional de Saúde</h2>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card" onclick="openModal('agendaProfissional')">
+                    <div class="card-icon">📆</div>
+                    <h3>Minha Agenda</h3>
+                    <p>Gerencie seus horários de atendimento e consultas marcadas.</p>
+                </div>
+
+                <div class="card" onclick="openModal('prontuarios')">
+                    <div class="card-icon">📝</div>
+                    <h3>Prontuários</h3>
+                    <p>Atualize prontuários eletrônicos e histórico dos pacientes.</p>
+                </div>
+
+                <div class="card" onclick="openModal('emitirReceita')">
+                    <div class="card-icon">💊</div>
+                    <h3>Emitir Receita</h3>
+                    <p>Crie receitas digitais com assinatura eletrônica segura.</p>
+                </div>
+
+                <div class="card" onclick="openModal('teleconsultaProfissional')">
+                    <div class="card-icon">🎥</div>
+                    <h3>Telemedicina</h3>
+                    <p>Realize atendimentos online com videochamada segura.</p>
+                </div>
+
+                <div class="card" onclick="openModal('pacientes')">
+                    <div class="card-icon">👥</div>
+                    <h3>Meus Pacientes</h3>
+                    <p>Visualize a lista de pacientes e histórico de atendimentos.</p>
+                </div>
+
+                <div class="card" onclick="openModal('solicitarExames')">
+                    <div class="card-icon">🔬</div>
+                    <h3>Solicitar Exames</h3>
+                    <p>Solicite e acompanhe resultados de exames laboratoriais.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Admin -->
+        <div class="dashboard" id="dashboardAdmin">
+            <div class="dashboard-header">
+                <h2>Painel Administrativo</h2>
+                <button class="btn-logout" onclick="logout()">Sair</button>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="card" onclick="openModal('gerenciarPacientes')">
+                    <div class="card-icon">👥</div>
+                    <h3>Gerenciar Pacientes</h3>
+                    <p>Cadastre, edite e visualize informações de pacientes.</p>
+                </div>
+
+                <div class="card" onclick="openModal('gerenciarProfissionais')">
+                    <div class="card-icon">⚕️</div>
+                    <h3>Gerenciar Profissionais</h3>
+                    <p>Administre cadastro de médicos, enfermeiros e técnicos.</p>
+                </div>
+
+                <div class="card" onclick="openModal('internacoes')">
+                    <div class="card-icon">🛏️</div>
+                    <h3>Controle de Leitos</h3>
+                    <p>Gerencie ocupação de leitos e fluxo de internações.</p>
+                </div>
+
+                <div class="card" onclick="openModal('relatorios')">
+                    <div class="card-icon">📊</div>
+                    <h3>Relatórios</h3>
+                    <p>Gere relatórios financeiros, operacionais e gerenciais.</p>
+                </div>
+
+                <div class="card" onclick="openModal('suprimentos')">
+                    <div class="card-icon">📦</div>
+                    <h3>Suprimentos</h3>
+                    <p>Controle estoque de medicamentos e materiais hospitalares.</p>
+                </div>
+
+                <div class="card" onclick="openModal('auditoria')">
+                    <div class="card-icon">🔒</div>
+                    <h3>Auditoria e Segurança</h3>
+                    <p>Visualize logs de acesso e garanta conformidade com LGPD.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal -->
+    <div class="modal" id="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Título</h3>
+                <button class="btn-close" onclick="closeModal()">✕</button>
+            </div>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+
+</html>
